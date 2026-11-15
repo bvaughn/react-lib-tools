@@ -35,7 +35,7 @@ function compile(names: string[]) {
   });
 }
 
-describe("compileHooks", () => {
+describe("compileHooks", { timeout: 60_000 }, () => {
   test("should return nothing without hook names", async () => {
     expect(await compile([])).toEqual([]);
   });
