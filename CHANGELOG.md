@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.79
+
+- "On this page" lists the page title (from `Header`) first, linking back to the top of the page (`#top`). The title doesn't count toward the two headings needed to show the list.
+
 ## 0.0.78
 
 - Fixed dotted and indexed `@param` names (e.g. `@param options.size`) rendering as `options` followed by `.size`. The full name is now formatted as code, in both the README and the docs JSON.

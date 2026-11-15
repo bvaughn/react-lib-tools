@@ -1,9 +1,11 @@
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
 import { useLibraryContext } from "../hooks/useLibraryContext";
 import { ExternalLink } from "./ExternalLink";
+import { PAGE_TITLE_ID } from "./nav/usePageEntries";
 
 /**
  * Page title, with an optional section label above it.
+ * Listed first in the "On this page" contents (with the id "top").
  * Also sets the document title (with React 19), and is read by `compileSearchIndex` to title the page's search results.
  */
 export function Header({
@@ -21,7 +23,10 @@ export function Header({
 
   return (
     <>
-      <header className="flex flex-col items-start gap-1.5 mb-1">
+      <header
+        className="flex flex-col items-start gap-1.5 mb-1"
+        id={PAGE_TITLE_ID}
+      >
         {section && (
           <span
             className="text-xs font-semibold tracking-wide text-header-section"

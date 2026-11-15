@@ -8,6 +8,7 @@ import {
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { renderWithProviders } from "../../test-utils";
+import { Header } from "../Header";
 import { OnThisPage } from "./OnThisPage";
 
 // Mirrors the parts of the AppRoot layout that the contents read from the DOM
@@ -81,6 +82,44 @@ describe("OnThisPage", () => {
     expect(
       within(getContents()).getByRole("link", { name: "First heading" })
     ).toHaveAttribute("href", "#first");
+  });
+
+  test("should list the page title first", () => {
+    renderPage(
+      <>
+        <Header title="Page title" />
+        <h2 data-toc id="first">
+          First heading
+        </h2>
+        <h2 data-toc id="second">
+          Second heading
+        </h2>
+      </>
+    );
+
+    expect(getEntries()).toEqual([
+      "Page title",
+      "First heading",
+      "Second heading"
+    ]);
+    expect(
+      within(getContents()).getByRole("link", { name: "Page title" })
+    ).toHaveAttribute("href", "#top");
+  });
+
+  test("should not count the page title toward the minimum number of entries", () => {
+    renderPage(
+      <>
+        <Header title="Page title" />
+        <h2 data-toc id="only">
+          Only heading
+        </h2>
+      </>
+    );
+
+    expect(
+      screen.queryByRole("navigation", { name: "On this page" })
+    ).toBeNull();
   });
 
   test("should render nothing for pages with fewer than two headings", () => {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import { cn } from "../../utils/cn";
 import type { PageContentsState } from "./usePageContents";
-import { MIN_PAGE_ENTRIES } from "./usePageEntries";
+import { hasEnoughPageEntries } from "./usePageEntries";
 
 /**
  * "On this page" contents list.
@@ -39,7 +39,7 @@ export function PageContents({
     }
   }, [activeId, entries.length]);
 
-  if (entries.length < MIN_PAGE_ENTRIES) {
+  if (!hasEnoughPageEntries(entries)) {
     return null;
   }
 

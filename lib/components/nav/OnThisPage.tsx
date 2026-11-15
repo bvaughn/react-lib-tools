@@ -1,7 +1,7 @@
 import { type PropsWithChildren } from "react";
 import { PageContents } from "./PageContents";
 import { usePageContents } from "./usePageContents";
-import { MIN_PAGE_ENTRIES, usePageEntries } from "./usePageEntries";
+import { hasEnoughPageEntries, usePageEntries } from "./usePageEntries";
 
 /**
  * Lays out the main content alongside its "On this page" contents (for pages with enough headings),
@@ -9,7 +9,7 @@ import { MIN_PAGE_ENTRIES, usePageEntries } from "./usePageEntries";
  */
 export function OnThisPage({ children }: PropsWithChildren) {
   const contents = usePageContents(usePageEntries());
-  const hasContents = contents.entries.length >= MIN_PAGE_ENTRIES;
+  const hasContents = hasEnoughPageEntries(contents.entries);
 
   // The children are always rendered in the same position, so showing or hiding the contents doesn't remount the page
   return (
