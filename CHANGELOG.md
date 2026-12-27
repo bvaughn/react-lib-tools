@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.80
 
 - `compileExamples` supports shell examples (`.sh` files), and `compileDocs` supports ` ```sh ` (or ` ```bash ` and ` ```shell `) code blocks in TSDoc comments.
 - The install command on the "Getting started" page is syntax highlighted like other shell examples (`npm` is highlighted, rather than the package name).
