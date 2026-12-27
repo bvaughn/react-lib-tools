@@ -41,7 +41,9 @@ It serves two apps:
 
 Pages import from `react-lib-tools` and `sample-lib`; both are aliases for local source (`lib/` and `fixtures/sample-lib/lib/`).
 
-The generated files are committed, so you only need to regenerate them when you change the compile scripts in `scripts/`, the sample library's TSDoc or examples, or page content that affects search:
+`lib/generated/` holds highlighted examples used by the components in `lib/` themselves (compiled from their `examples/` directories).
+
+The generated files are committed, so you only need to regenerate them when you change the compile scripts in `scripts/`, the sample library's TSDoc or examples, the examples in `lib/`, or page content that affects search:
 
 ```sh
 pnpm fixtures:generate
@@ -51,7 +53,7 @@ This also starts a temporary dev server so the search index can be built by craw
 
 Review changes to the generated files as part of your pull request; they show exactly how a change to the scripts affects their output.
 
-[`scripts/compile.test.ts`](./scripts/compile.test.ts) runs `compileDocs` and `compileExamples` against the sample library and compares the result to the committed files, so tests (and CI) will fail until you regenerate them. The search index isn't checked by tests, because building it requires a browser.
+[`scripts/compile.test.ts`](./scripts/compile.test.ts) runs `compileDocs` and `compileExamples` against the sample library (and `lib/`'s examples) and compares the result to the committed files, so tests (and CI) will fail until you regenerate them. The search index isn't checked by tests, because building it requires a browser.
 
 ## Common commands
 

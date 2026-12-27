@@ -54,7 +54,8 @@ running dev server ──compileSearchIndex──▶  public/generated/site-map.
 - Only files inside an `examples/` directory are compiled; each produces a `<name>.json` file containing `{ html }`.
 - Only the text between `// <begin>` and `// <end>` markers is kept, which lets an example file contain imports or setup code that the docs don't show.
 - Lines containing `// hidden`, `prettier-ignore`, `eslint-disable-next-line` or `@ts-expect-error` are removed.
-- Highlighting uses CodeMirror's Lezer parsers ([`scripts/utils/syntax-highlight.ts`](./scripts/utils/syntax-highlight.ts)); the `.tok-*` classes in the output are styled by [`styles.css`](./styles.css).
+- This package's own components use it too: [`lib/components/app/routes/examples/`](./lib/components/app/routes/examples) is compiled to `lib/generated/examples/` by `pnpm fixtures:generate`. The output is committed and inlined by the library build, so CodeMirror stays out of the bundle. `GettingStartedRoute` replaces the `PACKAGE_NAME` placeholder in it at render time.
+- Highlighting uses CodeMirror's parsers ([`scripts/utils/syntax-highlight.ts`](./scripts/utils/syntax-highlight.ts)): Lezer grammars, or a legacy stream parser for shell ([`shellLanguage.ts`](./scripts/utils/shellLanguage.ts)); the `.tok-*` classes in the output are styled by [`styles.css`](./styles.css).
 
 ### `compileSearchIndex` ([`scripts/compile-search-index.ts`](./scripts/compile-search-index.ts))
 

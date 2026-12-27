@@ -9,14 +9,23 @@ import { syntaxHighlight } from "./utils/syntax-highlight.ts";
  * Compile example snippets into syntax-highlighted HTML that can be rendered by the `Code` component.
  */
 export async function compileExamples({
-  fileExtensions = [".css", ".html", ".json", ".js", ".jsx", ".ts", ".tsx"],
+  fileExtensions = [
+    ".css",
+    ".html",
+    ".json",
+    ".js",
+    ".jsx",
+    ".sh",
+    ".ts",
+    ".tsx"
+  ],
   inputPath = ["src", "routes"],
   outputPath = ["public", "generated", "examples"],
   rootDir = cwd()
 }: {
   /**
    * Which file extension are supported?
-   * By default CSS, HTML, TS/TSX, and JS/JSX file extensions are supported.
+   * By default CSS, HTML, JSON, TS/TSX, JS/JSX, and shell (.sh) file extensions are supported.
    */
   fileExtensions?: string[] | undefined;
 
@@ -82,6 +91,8 @@ export async function compileExamples({
       );
     } else if (file.endsWith(".json")) {
       html = await syntaxHighlight(rawText, "JSON");
+    } else if (file.endsWith(".sh")) {
+      html = await syntaxHighlight(rawText, "SH");
     } else if (file.endsWith(".ts") || file.endsWith(".tsx")) {
       html = await syntaxHighlight(
         rawText,

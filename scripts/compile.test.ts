@@ -2,6 +2,7 @@
 
 import {
   copyFile,
+  mkdir,
   mkdtemp,
   readdir,
   readFile,
@@ -14,7 +15,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { compileDocs } from "./compile-docs";
 import { compileExamples } from "./compile-examples";
 
-// These tests run the scripts against the sample library and compare the output to its committed files.
+// These tests run the scripts against the sample library (and this package's own examples)
+// and compare the output to the committed files.
 // If a change to the scripts is intentional, run "pnpm fixtures:generate" and commit the updated files.
 
 const rootDir = resolve(__dirname, "..", "fixtures", "sample-lib");
@@ -141,6 +143,37 @@ describe("compileExamples", () => {
     });
 
     await expectOutputToMatchFixture(join(generatedDir, "examples"));
+  });
+
+  test("should generate the examples used by this package's components", async () => {
+    const repoRoot = resolve(__dirname, "..");
+
+    await compileExamples({
+      inputPath: ["lib", "components"],
+      outputPath: [outputDir],
+      rootDir: repoRoot
+    });
+
+    await expectOutputToMatchFixture(
+      join(repoRoot, "lib", "generated", "examples")
+    );
+  });
+
+  test("should compile shell examples", async () => {
+    const inputDir = join(outputDir, "src", "routes", "examples");
+    await mkdir(inputDir, { recursive: true });
+    await writeFile(join(inputDir, "Install.sh"), "pnpm add react\n");
+
+    await compileExamples({ rootDir: outputDir });
+
+    const { html } = JSON.parse(
+      await readFile(
+        join(outputDir, "public", "generated", "examples", "Install.json"),
+        "utf-8"
+      )
+    );
+
+    expect(html).toContain('<span class="tok-keyword">pnpm</span>');
   });
 
   test("should strip excluded text and hidden lines", async () => {

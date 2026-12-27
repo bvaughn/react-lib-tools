@@ -321,7 +321,7 @@ import { compileExamples } from "react-lib-tools/scripts/compile-examples.ts";
 await compileExamples();
 ```
 
-- Only files inside a directory named `examples` (anywhere under `src/routes`, by default) are compiled. CSS, HTML, JSON, JavaScript and TypeScript (including JSX) are supported.
+- Only files inside a directory named `examples` (anywhere under `src/routes`, by default) are compiled. CSS, HTML, JSON, JavaScript and TypeScript (including JSX), and shell (`.sh`) are supported.
 - Each file is written to `public/generated/examples/<name>.json` (a `.example` suffix is dropped, so `List.example.tsx` becomes `List.json`).
 - Only the code between `// <begin>` and `// <end>` comments is included, so examples can contain imports or setup code that isn't shown.
 - Lines containing `// hidden`, `prettier-ignore`, `eslint-disable-next-line` or `@ts-expect-error` are removed.

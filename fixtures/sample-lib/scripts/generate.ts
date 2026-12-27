@@ -1,6 +1,7 @@
 /**
  * Regenerates the sample library's docs, examples, and search index (in public/generated)
- * by running each react-lib-tools script against it.
+ * by running each react-lib-tools script against it,
+ * along with the examples used by react-lib-tools' own components (in lib/generated).
  *
  * Run with `pnpm fixtures:generate` from the repository root.
  */
@@ -21,6 +22,12 @@ await compileDocs({
 });
 
 await compileExamples({ rootDir });
+
+await compileExamples({
+  inputPath: ["lib", "components"],
+  outputPath: ["lib", "generated", "examples"],
+  rootDir: repoRoot
+});
 
 // The search index is built by crawling the running docs site
 const server = await createServer({

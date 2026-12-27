@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `compileExamples` supports shell examples (`.sh` files), and `compileDocs` supports ` ```sh ` (or ` ```bash ` and ` ```shell `) code blocks in TSDoc comments.
+- The install command on the "Getting started" page is syntax highlighted like other shell examples (`npm` is highlighted, rather than the package name).
+- Fixed syntax-highlighted code repeating its last few characters when they have no highlighting (e.g. text at the end of an HTML example).
+
 ## 0.0.79
 
 - "On this page" lists the page title (from `Header`) first, linking back to the top of the page (`#top`). The title doesn't count toward the two headings needed to show the list.

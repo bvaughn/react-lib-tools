@@ -117,4 +117,20 @@ describe("parseDescription", () => {
     );
     expect(sections[1].content).not.toContain("```");
   });
+
+  test.each(["sh", "bash", "shell"])(
+    "should syntax highlight ```%s code blocks",
+    async (language) => {
+      const sections = await parseDescription(
+        `\`\`\`${language}\npnpm add react\n\`\`\``
+      );
+
+      expect(sections).toHaveLength(1);
+      expect(sections[0].code).toBe(true);
+      expect(sections[0].content).toContain(
+        '<span class="tok-keyword">pnpm</span>'
+      );
+      expect(sections[0].content).not.toContain("```");
+    }
+  );
 });

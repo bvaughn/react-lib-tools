@@ -17,10 +17,13 @@ export async function parseDescription(rawText: string) {
       code = true;
 
       const match = chunk.match(/^```([a-z]+)/)!;
-      const language = match[1].toUpperCase() as Language;
+      const name = match[1];
+      const language = (
+        name === "bash" || name === "shell" ? "SH" : name.toUpperCase()
+      ) as Language;
 
       content = await syntaxHighlight(
-        chunk.substring(language.length + 3, chunk.length - 3).trim(),
+        chunk.substring(match[0].length, chunk.length - 3).trim(),
         language
       );
     } else {

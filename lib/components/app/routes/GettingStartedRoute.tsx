@@ -1,3 +1,4 @@
+import { html as installHTML } from "../../../generated/examples/Install.json";
 import { useLibraryContext } from "../../../hooks/useLibraryContext";
 import { Box } from "../../Box";
 import { Callout } from "../../Callout";
@@ -19,8 +20,10 @@ export default function GettingStartedRoute() {
       )}
       <div>Begin by installing the library from NPM:</div>
       <Code
-        // Code renders one <div> per line
-        html={`<div>npm install <span class="tok-keyword">${escapeHTML(packageName)}</span></div>`}
+        // A replacer function, so "$" sequences in the name aren't interpreted
+        html={installHTML.replace("PACKAGE_NAME", () =>
+          escapeHTML(packageName)
+        )}
       />
       <Callout intent="primary">
         TypeScript definitions are included within the published{" "}

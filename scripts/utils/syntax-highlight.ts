@@ -6,10 +6,14 @@ import {
   tsxLanguage,
   typescriptLanguage
 } from "@codemirror/lang-javascript";
-import { ensureSyntaxTree, LRLanguage } from "@codemirror/language";
+import {
+  ensureSyntaxTree,
+  type Language as CodeMirrorLanguage
+} from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { classHighlighter, highlightTree } from "@lezer/highlight";
 import { type BuiltInParserName } from "prettier";
+import { shellLanguage } from "./shellLanguage.ts";
 
 type TokenType = string;
 type Token = {
@@ -18,7 +22,15 @@ type Token = {
   value: string;
 };
 
-export type Language = "CSS" | "HTML" | "JS" | "JSON" | "JSX" | "TS" | "TSX";
+export type Language =
+  | "CSS"
+  | "HTML"
+  | "JS"
+  | "JSON"
+  | "JSX"
+  | "SH"
+  | "TS"
+  | "TSX";
 
 type State = {
   parsedTokens: Token[];
@@ -29,8 +41,8 @@ export const DEFAULT_MAX_CHARACTERS = 500000;
 export const DEFAULT_MAX_TIME = 5000;
 
 export async function syntaxHighlight(code: string, language: Language) {
-  let extension: LRLanguage;
-  let prettierParser: BuiltInParserName;
+  let extension: CodeMirrorLanguage;
+  let prettierParser: BuiltInParserName | undefined;
   switch (language) {
     case "CSS": {
       extension = cssLanguage.configure({ dialect: "selfClosing" });
@@ -51,6 +63,11 @@ export async function syntaxHighlight(code: string, language: Language) {
     case "JSON": {
       extension = jsonLanguage;
       prettierParser = "json";
+      break;
+    }
+    case "SH": {
+      // Prettier does not support shell syntax
+      extension = shellLanguage;
       break;
     }
     case "TS": {
@@ -75,11 +92,11 @@ export async function syntaxHighlight(code: string, language: Language) {
 
 async function parser(
   code: string,
-  languageExtension: LRLanguage,
+  languageExtension: CodeMirrorLanguage,
 
   // @ts-expect-error TS6133
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  prettierParser: BuiltInParserName
+  prettierParser: BuiltInParserName | undefined
 ) {
   const parsedTokens: Token[][] = [];
   const currentLineState: State = {
@@ -127,7 +144,6 @@ async function parser(
   }
 
   let characterIndex = 0;
-  let parsedCharacterIndex = 0;
   highlightTree(
     tree,
     classHighlighter,
@@ -166,36 +182,6 @@ async function parser(
   }
   if (currentLineState.parsedTokens.length) {
     parsedTokens.push(currentLineState.parsedTokens);
-  }
-
-  parsedCharacterIndex += characterIndex + 1;
-
-  // Anything that's left should de-opt to plain text.
-  if (parsedCharacterIndex < code.length) {
-    let nextIndex = code.indexOf("\n", parsedCharacterIndex);
-    let parsedLineTokens = [];
-    while (true) {
-      const line =
-        nextIndex >= 0
-          ? code.substring(parsedCharacterIndex, nextIndex)
-          : code.substring(parsedCharacterIndex);
-      parsedLineTokens.push({
-        columnIndex: 0,
-        type: null,
-        value: line
-      });
-      if (nextIndex >= 0) {
-        parsedTokens.push(parsedLineTokens);
-        parsedLineTokens = [];
-      } else if (nextIndex === -1) {
-        break;
-      }
-      parsedCharacterIndex = nextIndex + 1;
-      nextIndex = code.indexOf("\n", parsedCharacterIndex);
-    }
-    if (parsedLineTokens.length) {
-      parsedTokens.push(parsedLineTokens);
-    }
   }
 
   return parsedTokens;
